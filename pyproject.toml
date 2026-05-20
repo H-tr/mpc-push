@@ -1,0 +1,45 @@
+[project]
+name = "model-push"
+version = "0.1.0"
+description = "MPPI-MPC for object-centric tabletop pushing with MuJoCo MJX"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    "mujoco>=3.2",
+    "mujoco-mjx>=3.2",
+    "jax[cuda12]>=0.4.30",
+    "trimesh>=4.0",
+    "numpy>=1.26",
+    "rerun-sdk>=0.20",
+    "tyro>=0.8",
+    "scipy>=1.11",
+    "shapely>=2.0",
+    "matplotlib>=3.8",
+    "networkx>=3.6.1",
+    "imageio[ffmpeg]>=2.30",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-xdist>=3.5",
+]
+
+[project.scripts]
+# Recommended single-push entry point — works on any object (CPU MuJoCo, no priors)
+push-cem-cpu = "model_push.main:cli_cem_cpu"
+# Fast single-push CEM (MJX/GPU; convex-ish meshes only — see README)
+push-cem = "model_push.main:cli_cem"
+# Multi-step receding-horizon MPC (MJX/GPU)
+push-mpc = "model_push.main:cli"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/model_push"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = "-v --tb=short"

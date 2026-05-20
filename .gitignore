@@ -1,0 +1,39 @@
+# Python / venv
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+build/
+dist/
+
+# Test / lint caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+
+# Auto-built mesh conversions (regenerated on first scene build)
+cache/
+
+# rerun .rrd recordings
+logs/
+
+# rendered MP4 demos
+videos/
+
+# Diagnostic outputs (regeneratable from the .py scripts under investigation/)
+investigation/*.json
+investigation/*.png
+investigation/*.log
+investigation/__pycache__/
+
+# Notebooks
+.ipynb_checkpoints/
+
+# Temp
+*.tmp
